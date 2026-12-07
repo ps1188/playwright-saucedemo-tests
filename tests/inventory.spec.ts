@@ -2,8 +2,10 @@
 // Every test here logs in first (test.beforeEach), because the inventory
 // page only exists after login - same idea as the PDF Editor tests,
 // where every test opened a PDF first.
-import { test, expect } from '@playwright/test';
+//import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { SauceDemoPage } from '../pages/SauceDemoPage';
+
 
 test.beforeEach(async ({ page }) => {
   // Every test in this file starts logged in, on the Products page.
@@ -53,3 +55,13 @@ test('adding the Fleece Jacket shows cart badge 1', async ({ page }) => {
   await expect(shop.cartBadge).toHaveText('1');
   await expect(shop.productName('Sauce Labs Fleece Jacket')).toBeVisible();
 });
+test('sort by price low to high shows Onesie first', async ({ shop }) => 
+{
+  //const shop = new SauceDemoPage(page);
+
+  await expect(shop.cartBadge).toBeHidden();
+  await shop.sortBy('lohi');
+  
+ await expect(shop.productNames.first()).toHaveText('Sauce Labs Onesie');
+}
+);
