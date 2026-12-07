@@ -62,6 +62,6 @@ test('sort by price low to high shows Onesie first', async ({ shop }) =>
   await expect(shop.cartBadge).toBeHidden();
   await shop.sortBy('lohi');
   
- await expect(shop.productNames.first()).toHaveText('Sauce Labs Backpack');
+ await expect(shop.productNames.first()).toHaveText('Sauce Labs Onesie');
 }
 );
