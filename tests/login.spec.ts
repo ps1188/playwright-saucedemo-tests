@@ -5,7 +5,7 @@
 import { test, expect } from '@playwright/test';
 import { SauceDemoPage } from '../pages/SauceDemoPage';
 
-test('valid login goes to the inventory page', async ({ page }) => {
+test('valid login goes to the inventory page @smoke', async ({ page }) => {
   const shop = new SauceDemoPage(page);
   await shop.goto();
   await shop.login('standard_user', 'secret_sauce');

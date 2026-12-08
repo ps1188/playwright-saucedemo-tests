@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await shop.loginAsStandardUser();
 });
 
-test('inventory shows 6 products', async ({ page }) => {
+test('inventory shows 6 products @smoke', async ({ page }) => {
   const shop = new SauceDemoPage(page);
 
   await expect(shop.pageTitle).toHaveText('Products');

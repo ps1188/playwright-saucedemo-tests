@@ -43,7 +43,7 @@ test('removing one item from the cart leaves the other one', async ({ page }) =>
   await expect(shop.productName('Sauce Labs Bike Light')).toBeHidden();
 });
 
-test('complete checkout shows Thank you and empties the cart', async ({ page }) => {
+test('complete checkout shows Thank you and empties the cart @smoke', async ({ page }) => {
   const shop = new SauceDemoPage(page);
 
   await shop.addToCart('Sauce Labs Backpack');
